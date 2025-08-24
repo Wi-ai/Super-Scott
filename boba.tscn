@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://ck4r52yaw02xl"]
+
+[ext_resource type="Script" uid="uid://egxg5cxwfx37" path="res://Scripts/boba.gd" id="1_bq0gr"]
+[ext_resource type="Texture2D" uid="uid://b5snoc15ky2et" path="res://Assets/pixel-platformer/Mario1/Mario1/Characters/Enemies.png" id="1_u5pay"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mahui"]
+atlas = ExtResource("1_u5pay")
+region = Rect2(640, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq0gr"]
+atlas = ExtResource("1_u5pay")
+region = Rect2(640, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gp4r"]
+atlas = ExtResource("1_u5pay")
+region = Rect2(608, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m1xkj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mahui")
+}],
+"loop": true,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bq0gr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gp4r")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mahui"]
+size = Vector2(18, 17)
+
+[node name="Boba" type="Area2D"]
+script = ExtResource("1_bq0gr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_m1xkj")
+animation = &"die"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 7.5)
+shape = SubResource("RectangleShape2D_mahui")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, 16)
+collision_mask = 18

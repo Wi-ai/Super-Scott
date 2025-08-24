@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://ddtte7mo6hi38"]
+
+[ext_resource type="Texture2D" uid="uid://b5snoc15ky2et" path="res://Assets/pixel-platformer/Mario1/Mario1/Characters/Enemies.png" id="1_1xrex"]
+[ext_resource type="Script" uid="uid://jfg3y4s47ya1" path="res://Scripts/koop.gd" id="1_ytfs7"]
+[ext_resource type="Shape2D" uid="uid://cq6baunrkylhx" path="res://Resources/CollisionShapes/koop_shell_collision_shape.tres" id="3_vxi0r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytfs7"]
+atlas = ExtResource("1_1xrex")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxi0r"]
+atlas = ExtResource("1_1xrex")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxsn8"]
+atlas = ExtResource("1_1xrex")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rnmap"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytfs7")
+}],
+"loop": true,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxi0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxsn8")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Koop" type="Area2D"]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_ytfs7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_rnmap")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, 8.625)
+shape = ExtResource("3_vxi0r")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, 16)
+collision_mask = 18
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, 6)
+
+[connection signal="area_entered" from="." to="." method="_on_area_enetered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

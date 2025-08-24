@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=3 uid="uid://cijv81jysq82"]
+
+[ext_resource type="Texture2D" uid="uid://c4nptnoenyqbh" path="res://Assets/pixel-platformer/Tilemap/tilemap_packed.png" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cpx8oeck3dq13" path="res://Scenes/scott.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://crnyh52io7bmi" path="res://Scenes/brick.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://c2oebxslj8kvo" path="res://Scenes/goom.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://ddtte7mo6hi38" path="res://Scenes/koop.tscn" id="5_kry3j"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bo1nx"]
+texture = ExtResource("1_jjgbg")
+texture_region_size = Vector2i(18, 18)
+7:0/0 = 0
+6:0/0 = 0
+8:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+0:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+
+[sub_resource type="TileSet" id="TileSet_7u77a"]
+tile_size = Vector2i(18, 18)
+physics_layer_0/collision_layer = 2
+sources/3 = SubResource("TileSetAtlasSource_bo1nx")
+
+[node name="main" type="Node"]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_7u77a")
+format = 2
+layer_0/tile_data = PackedInt32Array(327668, 65539, 6, 393204, 65539, 6, 327669, 131075, 6, 393205, 131075, 6, 327670, 131075, 6, 393206, 131075, 6, 327671, 131075, 6, 393207, 131075, 6, 327672, 131075, 6, 393208, 131075, 6, 327673, 131075, 6, 393209, 131075, 6, 327674, 131075, 6, 393210, 131075, 6, 327675, 131075, 6, 393211, 131075, 6, 393212, 131075, 6, 327677, 131075, 6, 393213, 131075, 6, 327678, 131075, 6, 393214, 131075, 6, 327679, 131075, 6, 393215, 131075, 6, 262144, 131075, 6, 327680, 131075, 6, 262145, 131075, 6, 327681, 131075, 6, 262146, 131075, 6, 327682, 131075, 6, 262147, 131075, 6, 327683, 131075, 6, 262148, 131075, 6, 327684, 131075, 6, 262149, 131075, 6, 327685, 131075, 6, 262150, 131075, 6, 327686, 131075, 6, 262151, 131075, 6, 327687, 131075, 6, 262152, 131075, 6, 327688, 131075, 6, 262153, 131075, 6, 327689, 131075, 6, 262154, 131075, 6, 327690, 131075, 6, 262155, 131075, 6, 327691, 131075, 6, 262156, 131075, 6, 327692, 131075, 6, 262157, 131075, 6, 327693, 131075, 6, 262158, 131075, 6, 327694, 131075, 6, 262159, 131075, 6, 327695, 131075, 6, 458740, 65539, 6, 458741, 131075, 6, 458742, 131075, 6, 458743, 131075, 6, 458744, 131075, 6, 458745, 131075, 6, 458746, 131075, 6, 458747, 131075, 6, 458748, 131075, 6, 458749, 131075, 6, 458750, 131075, 6, 458751, 131075, 6, 393216, 131075, 6, 393217, 131075, 6, 393218, 131075, 6, 393219, 131075, 6, 393220, 131075, 6, 393221, 131075, 6, 393222, 131075, 6, 393223, 131075, 6, 393224, 131075, 6, 393225, 131075, 6, 393226, 131075, 6, 393227, 131075, 6, 393228, 131075, 6, 393229, 131075, 6, 393230, 131075, 6, 393231, 131075, 6, 327676, 131075, 6, 262132, 65539, 1, 262133, 131075, 1, 262134, 131075, 1, 262135, 131075, 1, 262136, 131075, 1, 262137, 131075, 1, 262138, 131075, 1, 262139, 131075, 1, 262140, 131075, 1, 262141, 131075, 1, 262142, 131075, 1, 262143, 131075, 1, 196608, 131075, 1, 196609, 131075, 1, 196610, 131075, 1, 196611, 131075, 1, 196612, 131075, 1, 196613, 131075, 1, 196614, 131075, 1, 196615, 131075, 1, 196616, 131075, 1, 196617, 131075, 1, 196618, 131075, 1, 196619, 131075, 1, 196620, 131075, 1, 196621, 131075, 1, 196622, 131075, 1, 196623, 131075, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.75, 2.75)
+
+[node name="Scott" parent="." instance=ExtResource("2_bo1nx")]
+position = Vector2(-175, 34)
+
+[node name="Brick" parent="." instance=ExtResource("3_8gbba")]
+position = Vector2(-67, 4)
+
+[node name="Brick2" parent="." instance=ExtResource("3_8gbba")]
+position = Vector2(-24, 4)
+
+[node name="Goom" parent="." instance=ExtResource("4_jjvhh")]
+position = Vector2(-66, -37)
+horizontal_speed = 0
+
+[node name="Koop" parent="." instance=ExtResource("5_kry3j")]
+position = Vector2(-25, -37)
+horizontal_speed = 0
